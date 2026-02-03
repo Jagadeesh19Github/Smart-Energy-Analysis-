@@ -10,13 +10,12 @@ A comprehensive real-time power consumption analysis and intelligent theft detec
 ##  Features
 
 ###  Theft Detection
-- **5 ML/DL Models**: XGBoost, Random Forest, Neural Network, Isolation Forest, Autoencoder
-- **Ensemble Voting**: Combines all models for 95.4% accuracy
+- **5 ML/DL Models**: XGBoost, Random Forest, Neural Network
 - **Real-Time Analysis**: Instant consumer theft probability scoring
 - **Anomaly Detection**: Unsupervised learning on consumption patterns
 
 ###  Power Forecasting
-- **4 Deep Learning Models**: LSTM, Transformer, TCN, VAE
+- **4 Deep Learning Models**: LSTM
 - **Multi-Step Prediction**: Forecast 1-30 days ahead
 - **Confidence Intervals**: Upper/lower bounds for predictions
 - **98% R² Score**: Highly accurate ensemble forecasting
@@ -97,14 +96,10 @@ POWER ANALYSIS WITH REAL TIME DATA SETS/
 ├── models/
 │   ├── theft_detection/         # Theft detection models
 │   │   ├── supervised_classifier.py
-│   │   ├── anomaly_detector.py
-│   │   ├── ensemble_theft_model.py
 │   │   └── train_theft_models.py
 │   │
 │   └── dl/                      # Forecasting models
 │       ├── lstm_forecasting.py
-│       ├── transformer_forecasting.py
-│       ├── tcn_forecasting.py
 │       └── train_all_dl_models.py
 │
 ├── static/
@@ -187,18 +182,12 @@ GET /api/models/performance
 | XGBoost | 94.2% | 0.89 | 0.87 | 0.88 | 0.95 |
 | Random Forest | 93.8% | 0.87 | 0.85 | 0.86 | 0.93 |
 | Neural Network | 94.5% | 0.90 | 0.88 | 0.89 | 0.96 |
-| Isolation Forest | 90.1% | 0.78 | 0.82 | 0.80 | 0.88 |
-| Autoencoder | 90.7% | 0.80 | 0.84 | 0.82 | 0.90 |
-| **Ensemble** | **95.4%** | **0.92** | **0.91** | **0.915** | **0.97** |
 
 ### Forecasting
 
 | Model | MAE | RMSE | MAPE | R² |
 |-------|-----|------|------|----|
 | LSTM | 0.13 | 0.18 | 5.2% | 0.94 |
-| Transformer | 0.09 | 0.13 | 3.8% | 0.96 |
-| TCN | 0.11 | 0.15 | 4.5% | 0.95 |
-| **Ensemble** | **0.07** | **0.10** | **2.9%** | **0.98** |
 
 ---
 
@@ -347,5 +336,6 @@ For technical support or questions:
 **Version**: 1.0.0  
 **Last Updated**: 2026-01-25  
 **Status**: Production Ready
+
 
 
