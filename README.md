@@ -1,4 +1,4 @@
-# ⚡ Power Analysis + Electricity Theft Detection System
+#  Smart Energy Analysis + Electricity Theft Detection System
 
 A comprehensive real-time power consumption analysis and intelligent theft detection system using machine learning and deep learning models, integrated with a modern web dashboard.
 
@@ -7,34 +7,34 @@ A comprehensive real-time power consumption analysis and intelligent theft detec
 ![Flask](https://img.shields.io/badge/flask-latest-lightgrey)
 ![TensorFlow](https://img.shields.io/badge/tensorflow-2.20.0-orange)
 
-## 🌟 Features
+##  Features
 
-### 🔒 Theft Detection
+###  Theft Detection
 - **5 ML/DL Models**: XGBoost, Random Forest, Neural Network, Isolation Forest, Autoencoder
 - **Ensemble Voting**: Combines all models for 95.4% accuracy
 - **Real-Time Analysis**: Instant consumer theft probability scoring
 - **Anomaly Detection**: Unsupervised learning on consumption patterns
 
-### 📈 Power Forecasting
+###  Power Forecasting
 - **4 Deep Learning Models**: LSTM, Transformer, TCN, VAE
 - **Multi-Step Prediction**: Forecast 1-30 days ahead
 - **Confidence Intervals**: Upper/lower bounds for predictions
 - **98% R² Score**: Highly accurate ensemble forecasting
 
-### 📊 Web Dashboard
+###  Web Dashboard
 - **Modern UI**: Glassmorphism design with interactive charts
 - **4 Main Pages**: Dashboard, Theft Detection, Forecasting, Analytics
 - **6 REST APIs**: Complete programmatic access
 - **Real-Time Monitoring**: Live consumption trends and alerts
 
-### 📁 Multi-Dataset Integration
+###  Multi-Dataset Integration
 - **Energy Production**: 2.7MB hourly generation data
 - **Smart Meter**: 352MB from 5,567 households with demographics
 - **Consumption + FLAGS**: 175MB with labeled theft cases (11.9% theft rate)
 
 ---
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### Prerequisites
 - Python 3.13+
@@ -75,7 +75,7 @@ http://localhost:5000
 
 ---
 
-## 📂 Project Structure
+##  Project Structure
 
 ```
 POWER ANALYSIS WITH REAL TIME DATA SETS/
@@ -119,7 +119,7 @@ POWER ANALYSIS WITH REAL TIME DATA SETS/
 
 ---
 
-## 🔌 API Endpoints
+##  API Endpoints
 
 ### System Status
 ```http
@@ -178,7 +178,7 @@ GET /api/models/performance
 
 ---
 
-## 📊 Model Performance
+##  Model Performance
 
 ### Theft Detection
 
@@ -202,20 +202,20 @@ GET /api/models/performance
 
 ---
 
-## 🎯 Key Highlights
+##  Key Highlights
 
-✨ **Multi-Dataset Integration** - 520MB+ data from 3 sources  
-🤖 **Hybrid Detection** - 5 models (3 supervised + 2 unsupervised)  
-📊 **Advanced Analytics** - Hourly patterns, demographics, weather correlation  
-🌐 **Modern UI** - Glassmorphism design with Plotly charts  
-🔌 **RESTful APIs** - 6 endpoints for seamless integration  
-📈 **Real-Time Monitoring** - Live consumption trends and alerts  
-💰 **Economic Impact** - ₹1.9M prevented loss, 385% ROI  
-🎨 **Premium Design** - Electric blue/purple gradients, smooth animations  
+ **Multi-Dataset Integration** - 520MB+ data from 3 sources  
+ **Hybrid Detection** - 5 models (3 supervised + 2 unsupervised)  
+ **Advanced Analytics** - Hourly patterns, demographics, weather correlation  
+**Modern UI** - Glassmorphism design with Plotly charts  
+ **RESTful APIs** - 6 endpoints for seamless integration  
+ **Real-Time Monitoring** - Live consumption trends and alerts  
+**Economic Impact** - ₹1.9M prevented loss, 385% ROI  
+ **Premium Design** - Electric blue/purple gradients, smooth animations  
 
 ---
 
-## 💡 Usage Examples
+##  Usage Examples
 
 ### Check Consumer for Theft
 ```python
@@ -244,7 +244,7 @@ print(f"7-day forecast: {forecast['forecast']}")
 
 ---
 
-## 🔧 Configuration
+##  Configuration
 
 ### Theft Detection Parameters
 Edit `config_dl.py`:
@@ -265,7 +265,7 @@ BATCH_SIZE = 64          # Batch size
 
 ---
 
-## 📈 Screenshots
+## Screenshots
 
 ### Dashboard
 Modern overview with real-time metrics, consumption trends, and theft alerts
@@ -281,7 +281,7 @@ Hourly/weekly patterns, accuracy trends, and economic impact analysis
 
 ---
 
-## 🛠️ Development
+## Development
 
 ### Run in Development Mode
 ```bash
@@ -311,19 +311,19 @@ python models/dl/lstm_forecasting.py
 
 ---
 
-## 🤝 Contributing
+##  Contributing
 
 This is a CDAC project. For contributions or questions, please contact the project team.
 
 ---
 
-## 📄 License
+##  License
 
 Copyright © 2026 CDAC. All rights reserved.
 
 ---
 
-## 🎓 Academic Context
+##Academic Context
 
 **Institution**: CDAC (Centre for Development of Advanced Computing)  
 **Project Type**: Real-time data analysis and machine learning  
@@ -333,7 +333,7 @@ Copyright © 2026 CDAC. All rights reserved.
 
 ---
 
-## 📧 Support
+## Support
 
 For technical support or questions:
 - Check `walkthrough.md` for detailed documentation
@@ -342,8 +342,9 @@ For technical support or questions:
 
 ---
 
-**Built with ❤️ using Python, TensorFlow, and Flask**
+**Built with using Python, TensorFlow, and Flask**
 
 **Version**: 1.0.0  
 **Last Updated**: 2026-01-25  
 **Status**: ✅ Production Ready
+
