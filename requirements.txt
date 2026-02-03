@@ -1,0 +1,15 @@
+
+pandas
+numpy
+scikit-learn
+xgboost
+tensorflow
+flask
+matplotlib
+seaborn
+plotly
+pyarrow
+joblib
+imbalanced-learn
+shap
+pyspark

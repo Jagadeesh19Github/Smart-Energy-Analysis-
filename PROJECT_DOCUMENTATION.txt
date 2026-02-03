@@ -1,0 +1,255 @@
+================================================================================
+          POWER ANALYSIS & ELECTRICITY THEFT DETECTION SYSTEM
+                    COMPLETE PROJECT DOCUMENTATION
+================================================================================
+
+1. PROJECT OVERVIEW
+--------------------------------------------------------------------------------
+This project is a comprehensive "Real-Time Power Analysis and Theft Detection System"
+designed to monitor electricity consumption, forecast usage, and detect potential
+theft or anomalies in real-time.
+
+It leverages advanced Machine Learning (ML) and Deep Learning (DL) algorithms to
+analyze consumer behavior patterns and identify suspicious activities that deviate
+from normal usage.
+
+KEY FEATURES:
+- Real-time Dashboard: Live monitoring of total consumers, power usage, and theft stats.
+- Theft Detection: AI-powered identification of fraudulent consumers.
+- Load Forecasting: Prediciting future power demand using Deep Learning.
+- Advanced Analytics: Visualizing consumption patterns and model performance.
+- Comparison Reports: Detailed metrics on model accuracy and effectiveness.
+
+--------------------------------------------------------------------------------
+2. TECHNICAL ARCHITECTURE
+--------------------------------------------------------------------------------
+The system is built using a modern Python-based stack:
+
+[Frontend]      HTML5, CSS3, JavaScript (Plotly.js for charts)
+    |
+    v
+[Backend]       Flask (Python Web Framework) requests/responses
+    |
+    v
+[Data Layer]    Pandas, NumPy (Small Data) / Apache Spark (Big Data)
+    |
+    v
+[AI/ML Core]    Scikit-Learn (ML), TensorFlow/Keras (DL), XGBoost
+    |
+    v
+[Storage]       Local file system (CSV, JSON, .h5, .parquet)
+
+--------------------------------------------------------------------------------
+3. DIRECTORY STRUCTURE
+--------------------------------------------------------------------------------
+The project is organized as follows:
+
+/root
+  ├── app.py                  # Main Flask application entry point (Web Server)
+  ├── config.py               # Central configuration for paths and parameters
+  ├── config_dl.py            # Deep Learning specific hyperparameters
+  ├── requirements.txt        # Python dependencies list
+  ├── get_model_accuracies.py # Script to extract and verify model metrics
+  ├── generate_report.py      # Script to generate HTML comparison reports
+  │
+  ├── api/                    # API route handlers (if separated from app.py)
+  │
+  ├── sgcc_theft_data/        # Primary Theft Detection Data
+  ├── energy_production_data/  # Energy Generation Data
+  ├── london_smart_meter_data/ # Detailed Smart Meter Data
+  │
+  ├── evaluation/             # Evaluation results
+  │   └── comparison_report.html # Generated model comparison table
+  │
+  ├── models/                 # Trained AI Models
+  │   ├── dl/                 # Deep Learning Models (LSTM, Transformer, TCN)
+  │   └── theft_detection/    # Theft Detection Models (XGBoost, RF, etc.)
+  │       └── model_accuracies.json # Real-time updated accuracy metrics
+  │
+  ├── pipeline/               # Data Processing Pipeline
+  │   ├── dl_preprocessing.py # Prepares data for Deep Learning
+  │   ├── extract.py          # Data ingestion
+  │   ├── transform.py        # Feature engineering
+  │   └── load.py             # Data saving
+  │
+  ├── static/                 # Static Assets
+  │   ├── css/                # Stylesheets (style.css)
+  │   └── js/                 # JavaScript files
+  │
+  └── templates/              # HTML Templates (Jinja2)
+      ├── base.html           # Base layout (header/footer)
+      ├── dashboard.html      # Main landing page
+      ├── theft_detection.html# Theft detection interface
+      ├── forecast.html       # Forecasting charts
+      ├── analytics.html      # Detailed analysis
+      └── report.html         # Model comparison view
+
+--------------------------------------------------------------------------------
+4. MACHINE LEARNING MODELS (THEFT DETECTION)
+--------------------------------------------------------------------------------
+The core of the system uses 5 distinct algorithms + 1 Ensemble model to detect theft.
+
+A. SUPERVISED LEARNING (Classifies based on labeled history):
+   1. XGBoost Classifier
+      - Architecture: Gradient Boosting Decision Trees.
+      - Performance: ~72.2% Accuracy.
+      - Strength: Excellent at structured data patterns.
+
+   2. Random Forest Classifier
+      - Architecture: Ensemble of Decision Trees.
+      - Performance: ~71.3% Accuracy.
+      - Strength: Robust against overfitting.
+
+   3. Neural Network (ANN)
+      - Architecture: Dense layers (128 -> 64 -> 32) with Dropout.
+      - Framework: TensorFlow/Keras.
+      - Performance: ~71.9% Accuracy.
+      - Strength: Captures non-linear complex relationships.
+
+B. UNSUPERVISED LEARNING (Detects anomalies without labels):
+   4. Isolation Forest
+      - Method: Isolates points that are few and different.
+      - Performance: ~58.0% Accuracy in labeled test.
+      - Strength: Good at detecting completely new types of theft.
+
+   5. Autoencoder
+      - Method: Neural network that compresses and reconstructs data. High reconstruction
+        error indicates an anomaly.
+      - Performance: ~55.1% Accuracy.
+      - Strength: Detects subtle deviations from normal patterns.
+
+C. ENSEMBLE MODEL (The Final Decision Maker):
+   - Method: Weighted Voting System.
+   - Weights: XGBoost(30%) + RF(25%) + NN(25%) + IsoForest(10%) + Autoencoder(10%).
+   - Combined Accuracy: ~71.8%
+   - Result: More reliable, stable predictions than any single model.
+
+--------------------------------------------------------------------------------
+5. DEEP LEARNING MODELS (FORECASTING)
+--------------------------------------------------------------------------------
+Used to predict future energy consumption (Load Forecasting).
+
+1. LSTM (Long Short-Term Memory):
+   - Recurrent Neural Network optimized for time-series.
+   - Captures long-term dependencies in consumption data.
+
+2. Transformer:
+   - Attention-based architecture.
+   - Parallel processing of time steps, highly accurate for trends.
+
+3. TCN (Temporal Convolutional Network):
+   - Dilated convolutions to see "history".
+   - Efficient and fast alternative to RNNs.
+
+--------------------------------------------------------------------------------
+6. WEB APPLICATION & INTERFACE
+--------------------------------------------------------------------------------
+The user interface is accessible via browser (localhost:5000).
+
+1. DASHBOARD (Home)
+   - Displays KPIs: Total Consumers, Theft Rate (11.9%), Today's Detections.
+   - Shows overall System Accuracy (71.8%).
+   - Quick status overview.
+
+2. THEFT DETECTION PAGE
+   - List of Suspicious Consumers: Top 5 detected high-risk IDs.
+   - Real-time Analyzer: Enter a Consumer ID (e.g., CONS_001) to scan.
+   - Results: Shows Probability, Risk Level, and individual model votes.
+   - Displays current performance metrics for all 6 models.
+
+3. FORECASTING PAGE
+   - Visualizes predicted vs actual power consumption.
+   - Time-series graphs using Plotly.js.
+
+4. ANALYTICS PAGE
+   - Consumption Heatmaps: Usage by hour/day.
+   - Model Performance Charts: Bar charts comparing accuracies.
+   - Economic Impact: Estimated loss/savings calculator.
+
+5. REPORT PAGE
+   - Auto-generated table comparing all models side-by-side.
+   - Metrics: Accuracy, AUC Score, F1 Score.
+
+--------------------------------------------------------------------------------
+7. API ENDPOINTS (Backend)
+--------------------------------------------------------------------------------
+The Flask server exposes JSON endpoints for the frontend:
+
+- GET  /api/status
+  Checks if models are loaded and system is ready.
+
+- GET  /api/statistics
+  Returns real-time dashboard stats (accuracy, theft count).
+
+- GET  /api/models/performance
+  Returns detailed metrics (Accuracy, Precision, Recall, F1) for all models.
+
+- POST /api/detect_theft
+  Input: { "consumer_id": "CONS_001" }
+  Output: { "probability": 0.85, "status": "Fraud", "models_votes": {...} }
+
+- POST /api/predict
+  Input: { "consumer_id": "CONS_001", "days": 7 }
+  Output: Forecasted consumption values for next 7 days.
+
+--------------------------------------------------------------------------------
+8. HOW IT WORKS (The Flow)
+--------------------------------------------------------------------------------
+1. Data Ingestion: System reads raw consumption data (CSV).
+2. Preprocessing: Cleans data, handles missing values, normalizes features.
+3. Feature Engineering: Calculates rolling averages, peak usage, deviation metrics.
+4. Model Inference: 
+   - Data is passed to all 5 models.
+   - Each model generates a prediction.
+   - Ensemble aggregates predictions into a final "Theft Probability".
+5. Visualization: Results are sent to the Frontend API and displayed on Dashboard.
+
+--------------------------------------------------------------------------------
+9. HOW TO RUN THE PROJECT
+--------------------------------------------------------------------------------
+Prerequisites: Python 3.8+, TensorFlow, Scikit-Learn, Flask.
+
+Step 1: Install Dependencies
+   > pip install -r requirements.txt
+
+Step 2: Train Models (if not already trained)
+   > python models/theft_detection/train_theft_models.py
+
+Step 3: Update Accuracies (Optional, to refresh verification)
+   > python get_model_accuracies.py
+   > python generate_report.py
+
+Step 4: Run the Server
+   > python app.py
+
+Step 5: Access the App
+   Open browser to: http://localhost:5000
+
+--------------------------------------------------------------------------------
+10. BIG DATA PROCESSING (APACHE SPARK)
+--------------------------------------------------------------------------------
+The system supports Apache Spark (PySpark) to handle large-scale electricity datasets 
+that exceed the memory limits of standard Pandas-based processing.
+
+1. Role of Spark:
+   - Efficiently processes massive raw consumption files (CSVs with millions of rows).
+   - Performs ETL (Extract, Transform, Load) operations in parallel.
+   - Converts "Wide" time-series format to "Long" format for ML training.
+
+2. Spark Components:
+   - config_spark.py: Configuration for Spark Session (Master, Memory, App Name).
+   - pipeline/spark_transform.py: Core PySpark script that:
+     * Reads raw CSV data.
+     * Melts dynamic date columns into structured [Date, Consumption] rows.
+     * Cleans data (casts types, fills nulls).
+     * Saves optimized output as Parquet files for faster downstream access.
+
+3. Usage:
+   To run the Spark pipeline:
+   > python pipeline/spark_transform.py
+
+   (Requires Java and Spark to be installed and configured in system PATH)
+
+================================================================================
+                               END OF DOCUMENTATION
+================================================================================
